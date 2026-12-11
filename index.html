@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Friendly, student-focused music and band tutoring for beginners and developing musicians.">
+  <title>Band Buddy Tutoring | Grow Your Music Skills</title>
+  <style>
+    :root {
+      --navy: #172554;
+      --blue: #3156a6;
+      --sky: #eaf2ff;
+      --gold: #f3bd4f;
+      --ink: #20283a;
+      --muted: #5d6678;
+      --paper: #fbfcff;
+      --white: #fff;
+      --line: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.6; }
+    a { color: inherit; }
+    .topbar { background: var(--navy); color: white; padding: 12px 6%; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand { font-weight: 800; letter-spacing: .3px; font-size: 1.08rem; }
+    nav { display: flex; gap: 22px; flex-wrap: wrap; }
+    nav a { text-decoration: none; color: #eef3ff; font-size: .94rem; }
+    nav a:hover { text-decoration: underline; }
+    .hero { background: linear-gradient(120deg, #172554 0%, #274b91 65%, #3c68b5 100%); color: white; padding: 82px 6% 88px; }
+    .hero-inner { max-width: 1100px; margin: auto; display: grid; grid-template-columns: 1.3fr .7fr; gap: 40px; align-items: center; }
+    .eyebrow { color: #ffda85; text-transform: uppercase; letter-spacing: 2px; font-size: .78rem; font-weight: 800; }
+    h1 { font-size: clamp(2.5rem, 6vw, 4.7rem); line-height: 1.04; margin: 12px 0 20px; max-width: 720px; }
+    .hero p { font-size: 1.15rem; color: #e4ecff; max-width: 650px; }
+    .button { display: inline-block; background: var(--gold); color: #172554; text-decoration: none; font-weight: 800; padding: 13px 20px; border-radius: 999px; margin-top: 14px; }
+    .button:hover { filter: brightness(1.05); transform: translateY(-1px); }
+    .music-card { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); border-radius: 26px; padding: 28px; text-align: center; }
+    .music-icon { font-size: 5.2rem; line-height: 1.2; }
+    .music-card strong { display: block; font-size: 1.25rem; margin-top: 12px; }
+    section { padding: 70px 6%; }
+    .wrap { max-width: 1100px; margin: auto; }
+    .section-kicker { color: var(--blue); text-transform: uppercase; letter-spacing: 1.7px; font-size: .75rem; font-weight: 800; }
+    h2 { color: var(--navy); font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.15; margin: 8px 0 14px; }
+    .intro { color: var(--muted); max-width: 700px; margin: 0 0 30px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { background: white; border: 1px solid var(--line); border-radius: 18px; padding: 24px; box-shadow: 0 8px 24px rgba(23,37,84,.05); }
+    .card .emoji { font-size: 1.8rem; }
+    h3 { color: var(--navy); margin: 10px 0 8px; font-size: 1.2rem; }
+    .card p { color: var(--muted); margin: 0; }
+    .soft { background: var(--sky); }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 42px; align-items: start; }
+    ul.checks { padding-left: 0; list-style: none; }
+    ul.checks li { margin: 12px 0; padding-left: 30px; position: relative; }
+    ul.checks li::before { content: "✓"; position: absolute; left: 0; top: 0; color: #23734d; font-weight: 900; }
+    .note { background: white; border-left: 5px solid var(--gold); padding: 18px 20px; border-radius: 10px; color: var(--muted); }
+    .steps { counter-reset: step; display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .step { background: white; border-radius: 16px; padding: 22px; border: 1px solid var(--line); }
+    .step::before { counter-increment: step; content: "0" counter(step); color: var(--blue); font-weight: 900; font-size: .85rem; letter-spacing: 1px; }
+    .contact { background: var(--navy); color: white; }
+    .contact h2 { color: white; }
+    .contact p { color: #dce6ff; max-width: 700px; }
+    .contact .button { margin-right: 10px; }
+    footer { padding: 24px 6%; background: #101b3e; color: #cbd5e1; text-align: center; font-size: .88rem; }
+    @media (max-width: 760px) {
+      .topbar { align-items: flex-start; flex-direction: column; }
+      nav { gap: 12px 18px; }
+      .hero-inner, .two-col { grid-template-columns: 1fr; }
+      .music-card { max-width: 360px; }
+      .cards, .steps { grid-template-columns: 1fr; }
+      section { padding: 54px 6%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🎵 Band Buddy Tutoring</div>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#lessons">Lessons</a>
+      <a href="#approach">How it works</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <div class="eyebrow">Learn • Practice • Play</div>
+          <h1>Build confidence, one note at a time.</h1>
+          <p>Friendly, encouraging music support focused on tenor saxophone, bass clarinet, beginner band preparation, and core music skills. Learn at your pace, ask questions, and celebrate every improvement.</p>
+          <a class="button" href="#lessons">Explore tutoring</a>
+        </div>
+        <div class="music-card" aria-label="Music-themed illustration">
+          <div class="music-icon">🎷 🎼</div>
+          <strong>Your next note starts here.</strong>
+          <span>Patient help. Practical goals. More confident playing.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap two-col">
+        <div>
+          <div class="section-kicker">A supportive place to learn</div>
+          <h2>Music is a skill you can grow.</h2>
+          <p class="intro">Tutoring should feel encouraging, not intimidating. Drawing on experience playing tenor saxophone and bass clarinet in concert band, plus guitar, lessons focus on understanding the music, working through tricky spots, and helping each student become a more independent musician.</p>
+        </div>
+        <div class="note">Everyone makes mistakes while learning. We use them as clues: figure out what is tricky, practice it in small steps, and try again with a plan.</div>
+      </div>
+    </section>
+
+    <section id="lessons" class="soft">
+      <div class="wrap">
+        <div class="section-kicker">Tutoring options</div>
+        <h2>What we can work on</h2>
+        <p class="intro">Choose a focus that matches the student's experience and goals. Lesson topics can be adjusted with the student's school band director's guidance.</p>
+        <div class="cards">
+          <article class="card">
+            <div class="emoji">🎷</div>
+            <h3>Tenor saxophone</h3>
+            <p>Support with beginner and developing-player skills, including note reading, rhythm, articulation, tone basics, practice strategies, and school-band music.</p>
+          </article>
+          <article class="card">
+            <div class="emoji">🎼</div>
+            <h3>Bass clarinet</h3>
+            <p>Support for students working on note reading, rhythm, scales, fingerings, steady tempo, and concert-band music. Specialized technique can be checked with the school band director.</p>
+          </article>
+          <article class="card">
+            <div class="emoji">🎸</div>
+            <h3>Music fundamentals and guitar</h3>
+            <p>Build confidence with treble and bass clef, note names, rhythm, sight-reading, scales, beginner guitar support, and getting ready for school band.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="approach">
+      <div class="wrap">
+        <div class="section-kicker">The lesson approach</div>
+        <h2>Small steps make progress.</h2>
+        <p class="intro">A typical session can be adapted to the student's needs and attention span.</p>
+        <div class="steps">
+          <div class="step">
+            <h3>Check in and warm up</h3>
+            <p>Set one goal, review what has improved, and get ready to play.</p>
+          </div>
+          <div class="step">
+            <h3>Practice with a purpose</h3>
+            <p>Break challenging music into manageable sections and work slowly before building up.</p>
+          </div>
+          <div class="step">
+            <h3>Reflect and plan</h3>
+            <p>Notice a success, choose a realistic practice goal, and decide what to revisit next time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft">
+      <div class="wrap two-col">
+        <div>
+          <div class="section-kicker">What matters here</div>
+          <h2>Encouragement comes first.</h2>
+          <p class="intro">The goal is not perfection. The goal is steady growth, curiosity, and confidence.</p>
+        </div>
+        <ul class="checks">
+          <li>Patient explanations and positive feedback</li>
+          <li>Practice goals that feel achievable</li>
+          <li>Help identifying and fixing difficult sections</li>
+          <li>Respect for each student's pace and learning style</li>
+          <li>Coordination with a parent/guardian and school band director when appropriate</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <div class="section-kicker" style="color:#ffda85">Get started</div>
+        <h2>Let's make music progress feel possible.</h2>
+        <p>Interested in tutoring? Ask a parent or guardian to help arrange a conversation about goals, scheduling, and whether the student's instrument and lesson needs are a good fit.</p>
+        <a class="button" href="mailto:mpdelorme33@gmail.com">Email about tutoring</a>
+        <p style="font-size:.88rem; margin-top:18px;">Contact: <a href="mailto:mpdelorme33@gmail.com" style="color:#fff;">mpdelorme33@gmail.com</a></p>
+        <p style="font-size:.88rem; margin-top:8px;">A parent/guardian should review the site and help monitor messages, scheduling, and lesson arrangements before it is shared publicly.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Band Buddy Tutoring · Learn at your pace. Keep making music.
+  </footer>
+</body>
+</html>
